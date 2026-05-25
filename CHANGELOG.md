@@ -4,6 +4,25 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-05-24
+
+First public release. Nodum was a closed preview through 0.3.x; downloadable builds now ship from the [nodum-releases](https://github.com/dustinsinger-code/nodum-releases) repo. The source remains private for now.
+
+### What you get in this build
+- **Live graph of every Claude Code session running on your machine** — one node per conversation, grouped by project directory. Subagents hang off the parent Task call; MCP servers connect to the sessions using them with dashed lines.
+- **Click any node to open a transcript drawer** with the full conversation, a Files-touched tab (every `Read` / `Edit` / `Write` / `MultiEdit` / `NotebookEdit` from the run, with op badges and an inline git diff), and a History tab listing prior subagents and background-bash runs for that session.
+- **Background bash awareness.** Any shell Claude spawns with `run_in_background` shows up as its own node with live status (running → completed → killed), parent-session lineage, and final output bytes.
+- **Spawn sessions from inside the app.** The **+ New session** button creates a managed (SDK) or interactive (PTY) Claude session with the cwd you pick; it appears on the graph the moment it starts.
+- **Built-in terminals** with split views, drag-to-resize, and configurable font size.
+- **Persistent settings** — legend / minimap visibility, idle filter, default new-session kind, editor command, custom `claude` binary path — plus OS notifications for SDK permission requests and session-end events.
+
+### Changed since 0.3.1
+- The header **Demo** toggle has been removed. Demo mode is still reachable by adding `?demo=1` to the URL or `#demo` to the fragment — useful if you want to take screenshots without a live Claude session running. The amber **demo** badge stays visible next to the title whenever demo mode is active, so you'll always know you're looking at mocked data.
+- The header now shows the **current app version** next to the beta pill, sourced from `package.json` at build time. Worth knowing what you're running when filing an issue.
+
+### Privacy reminder
+Nodum is a local viewer. It reads files Claude Code already writes under `~/.claude/` and stores a small offsets file in your OS app-data directory. **Nothing is sent over the network by Nodum itself.** Sessions you spawn via the SDK use your existing Claude credentials and talk to Anthropic the same way `claude` does in your terminal.
+
 ## [0.3.1] - 2026-05-24
 
 ### Changed
