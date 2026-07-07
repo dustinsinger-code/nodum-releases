@@ -4,6 +4,28 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-07-07
+
+Nodum grows from a passive session viewer into a supervision surface for running many coding agents at once — dispatch, supervise, and guard a whole fleet from one window.
+
+### Added
+- **Approval inbox.** Every SDK tool-permission request now pools into one non-blocking queue instead of a per-agent modal. Requests are classified by risk (`execute` / `edit` / `network` / `read`), grouped by repo, and cleared with batch actions (*Allow all*, *Allow N reads*, *Deny all*). A **rules engine** lets one click ("always allow Read", "allow in this repo", "deny this tool") auto-resolve the current backlog and all future matches, with a transparent auto-decision feed. Deny always wins over allow.
+- **Fleet dispatch.** Send one task across many repos as parallel SDK agents. A sky-accented fleet hub on the graph shows a live rollup (`2/3 agents · 1 starting`), edged to each member; membership is claimed by working directory as agents come online.
+- **Guardrails.** A safety floor that runs before your rules: auto-blocks destructive calls (`rm -rf /` / `~` / `$HOME`, fork bombs, raw disk writes, plus your own deny patterns) and forces risky ones (recursive deletes, `curl | sh`, `git push --force`, `sudo`, `chmod 777`, secrets, edits outside the cwd) into the inbox even when a permissive rule would allow them. Configurable in Settings.
+- **Custom agents.** Save reusable agent profiles — instructions, model, and a read-only tool policy — then spawn a session or dispatch a fleet from a profile. Read-only strips `Write`/`Edit`/`Bash`/`KillShell` at the SDK level. **Export to Claude Code** writes a profile to `~/.claude/agents/<name>.md` so the CLI can use it as a native subagent anywhere.
+- **Activity timeline.** A live, tone-coded feed of what every agent did — fleets dispatched, subagents started, approvals decided, guardrails triggered, sessions ending.
+- **Graph snapshot export.** Copy the current (filtered) graph as Mermaid or JSON.
+- **Opt-in anonymous telemetry.** A first-run consent prompt asks whether to share anonymous usage. If (and only if) you agree, Nodum sends a random install id, the app version, your OS platform, and coarse event names — never code, prompts, file paths, or repo content. Toggle anytime in **Settings → Privacy**.
+
+### Changed
+- **Unified right dock.** The old two-side-panel layout is replaced by a single resizable dock that tabs between **Inspector**, **Approvals** (with a pending badge), and **Activity**, so the graph reclaims the full canvas.
+- **Whole-app visual pass.** Design tokens, node cards with depth and glowing/pulsing status dots, a canvas vignette, and one shared button/dialog vocabulary throughout.
+- **Legend and minimap now start collapsed**, and secondary header actions (snapshot export, feedback, demo toggle) moved into an overflow menu.
+- SDK spawn now accepts a per-session `model`, appended system prompt, and tool denylist (used by custom-agent profiles).
+
+### Privacy
+Nodum still runs locally and reads files Claude Code already writes under `~/.claude/`. It makes **no network calls on its own unless you opt in** to the anonymous usage sharing described above. Sessions you spawn via the SDK use your existing Claude credentials and talk to Anthropic the same way `claude` does in your terminal.
+
 ## [0.4.0] - 2026-05-24
 
 First public release. Nodum was a closed preview through 0.3.x; downloadable builds now ship from the [nodum-releases](https://github.com/dustinsinger-code/nodum-releases) repo. The source remains private for now.
