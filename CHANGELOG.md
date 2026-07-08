@@ -4,6 +4,22 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-07-08
+
+A polish release: the transcript now renders Claude's replies as formatted markdown, and every session shows what its agent is doing right now.
+
+### Added
+- **Markdown transcripts.** Assistant and user messages, thinking blocks, and result summaries now render as GitHub-flavored markdown — headings, lists, tables, blockquotes, inline code, and fenced code blocks — instead of raw text. Tool calls, JSON, and shell commands stay monospace so they're still easy to scan, and links open in your default browser.
+- **Live activity indicator.** Each running session shows what its agent is doing right now — *Thinking*, *Running &lt;tool&gt;*, or *Waiting for prompt* — with an elapsed timer and a gentle "looks stuck" hint when a working turn goes quiet with no tool in flight.
+- **Read-only sessions.** Spawn a session under a read-only policy directly (not just via a saved custom-agent profile). Rather than dropping `Bash` entirely, read-only sessions now allow provably non-mutating commands (`ls`, `git log`, `cat`, …) while blocking anything that could write — redirections, command substitution, `sed -i`, `find -exec/-delete`, `git config/exec` options, and the like.
+
+### Changed
+- Approving or denying a permission that's already been resolved (the session ended, it timed out, or a rule decided it) is now a silent no-op instead of an error.
+- SDK session failures now surface in the app instead of failing silently.
+
+### Fixed
+- **Notarized builds.** 0.4.0 and 0.5.0 shipped signed but *un*-notarized, which macOS rejects on the download path ("Apple could not verify…"). Releases now build through a wrapper that hard-fails unless notarization actually runs, so downloaded builds open cleanly through Gatekeeper.
+
 ## [0.5.0] - 2026-07-07
 
 Nodum grows from a passive session viewer into a supervision surface for running many coding agents at once — dispatch, supervise, and guard a whole fleet from one window.
