@@ -4,6 +4,35 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-07-21
+
+The fence goes up. Nodum moves from *watching* agents to *controlling* them, and starts governing a mixed fleet — Claude Code and OpenAI Codex — from one window.
+
+### Added
+- **Agent control layer.** A hard fence around autonomous agents: a per-agent **kill-switch** to stop a runaway session instantly, configurable **token/cost budgets**, an **Autopilot** mode that auto-approves safe actions while still holding risky ones for review, one-click **rollback** of an agent's changes, and **policy** rules that codify what agents are allowed to do — with every decision recorded to the audit log.
+- **Cross-tool: OpenAI Codex on the graph.** Nodum now surfaces OpenAI Codex CLI sessions alongside Claude Code on the same live graph, with their transcripts, so a mixed fleet is visible from one window. A toggle shows or hides Codex sessions, and a configurable recency window controls which rollout logs are surfaced.
+- **Review-risk readout.** The session inspector shows a read on how risky a session's pending changes are, so the work that needs human eyes stands out from the routine.
+- **Searchable, filterable audit log.** The audit log can now be searched and filtered, and the filtered view exported.
+
+## [0.5.3] - 2026-07-13
+
+### Added
+- **Opt-in usage analytics.** The anonymous telemetry behind the first-run consent gate now reports to a real backend. Nothing is sent unless you explicitly agree, and the contract is unchanged: only a random install id, the app version, your OS platform, and coarse event names — never code, prompts, file paths, or repo content.
+- **Curated UI event tracking.** Only controls explicitly tagged with a stable name report interactions, and only that curated name is sent — never an element's text, label, or any on-screen content.
+
+## [0.5.2] - 2026-07-09
+
+### Added
+- **Agent permission modes.** Custom agents can set a Claude Code permission mode (`default` / `acceptEdits` / `bypassPermissions` / `plan`), written to the exported `~/.claude/agents/<name>.md` frontmatter *and* applied to live sessions.
+- **Inline approvals in the inspector.** A selected session's pending permission requests now appear directly in the Inspector with the same Allow/Deny controls as the Approvals tab, so a single-agent workflow doesn't have to switch tabs.
+
+### Fixed
+- **SDK tool approvals failed silently.** Approving an SDK tool call was rejected by the runtime's schema; approvals now echo the original input back so they go through.
+- **Settings no longer disappear.** Custom agents, tab colors, layout, and rules now persist to a file in the app's data directory instead of renderer `localStorage`, whose origin is unstable under macOS Gatekeeper; existing settings migrate automatically on first launch.
+
+### Changed
+- Agent dialog placeholders render in muted text so empty fields no longer look pre-filled.
+
 ## [0.5.1] - 2026-07-08
 
 A polish release: the transcript now renders Claude's replies as formatted markdown, and every session shows what its agent is doing right now.
