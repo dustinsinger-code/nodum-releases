@@ -4,6 +4,40 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-08-01
+
+### Fixed
+- **Terminal output wrapped at the wrong width.** Claude's interface rendered
+  rows a few columns too wide for the pane, so every row spilled its tail onto
+  the next and the view turned to gibberish. Nodum now measures the pane and
+  tells the terminal its true size, instead of trusting an estimate made before
+  the pane existed.
+- **Dragging a pane or the side panel garbled live output.** A resize now settles
+  before the terminal is re-measured, so a drag no longer interrupts Claude
+  mid-redraw and strands half-finished frames in the scrollback.
+- **A terminal could freeze on a dead frame** after macOS reclaimed its graphics
+  context. Rendering falls back cleanly and repaints.
+- **Crash when a terminal was closed immediately after being opened.**
+
+## [0.7.0] - 2026-07-27
+
+The fence extends past managed agents to every terminal Nodum spawns.
+
+### Added
+- **Interactive terminals run behind the fence.** Until now only Nodum's managed
+  agents routed their tool calls through the approval fence, and an interactive
+  `claude` in a Nodum terminal ran unsupervised. Now every terminal Nodum spawns
+  is governed: each tool call is held before it runs and passes through the same
+  guardrails, policy rules, Autopilot, approval inbox, and audit log as a managed
+  agent. The terminal waits while you decide.
+- **Governed vs. observed, at a glance.** Every session on the graph and in the
+  inspector is labelled **Governed** (Nodum enforces policy on it) or **Observed**
+  (Nodum can see it but not gate it — an agent launched outside Nodum, or a Codex
+  session). No more guessing which agents are actually behind the fence.
+- **Spend metering and budget caps for terminals.** Interactive and externally
+  launched sessions show live token spend and cost on their node, and a governed
+  terminal can carry a hard spend cap that stops it at the limit.
+
 ## [0.6.0] - 2026-07-21
 
 The fence goes up. Nodum moves from *watching* agents to *controlling* them, and starts governing a mixed fleet — Claude Code and OpenAI Codex — from one window.
