@@ -4,6 +4,31 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-08-06
+
+Approving a risky call stops making you wait.
+
+### Changed
+- **Allow is no longer a pause.** When a flagged call needs your approval, Nodum
+  snapshots the repo first so one click can undo whatever the command does — but
+  that snapshot used to run *after* you clicked, and on a large repo it stalled
+  the agent for several seconds every time. Nodum now takes the snapshot while
+  the request is sitting in your inbox: the agent is stopped at the fence, so
+  nothing can change your files while you decide, and by the time you click the
+  snapshot is already done. On a 14,000-file repo the wait went from about five
+  seconds to none.
+- **Clearing a backlog is one snapshot, not one per call.** Approving ten flagged
+  calls in the same repo used to run ten full snapshots back to back.
+- The Allow button says **Snapshotting…** in the rare case a snapshot is still
+  finishing, so a slow first one on a very large repo tells you what it's doing.
+
+### Fixed
+- **Snapshots taken at the same moment could collide.** Turn-start
+  auto-checkpoints, the approvals pane, and the Checkpoints drawer can all fire
+  at once — and several agents can share one repo. Those snapshots are now taken
+  in order, and a snapshot no longer fails if its internal cache was left in a
+  bad state by a crash or another copy of Nodum.
+
 ## [0.7.1] - 2026-08-01
 
 ### Fixed
