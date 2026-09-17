@@ -4,6 +4,73 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-09-17
+
+The fence stops being Claude-Code-only: Cursor and OpenCode sessions join the
+graph, and the `claude` sessions you start yourself can now be governed too.
+
+### Added
+- **Cursor and OpenCode sessions appear on the graph.** Codex was the proof that
+  Nodum can host agents it doesn't run; Cursor CLI and OpenCode now work the
+  same way — grouped by working folder, badged by tool, with a readable
+  transcript in the drawer. They stay read-only, so they never enter the kill,
+  spend, or approval paths. Each tool has its own toggle in Settings.
+- **Nodum can govern `claude` sessions it didn't start.** A `claude` you
+  launched yourself — your own terminal, an IDE, a script — used to show up on
+  the graph but run ungated. Settings → Guardrails → *Govern sessions Nodum
+  didn't start* routes every tool call on the machine through the same
+  guardrails, rules, Autopilot, inbox, and audit log. Your own hooks are left in
+  place, your `~/.claude/settings.json` is backed up before the first edit, and
+  turning it off restores it. It allows when Nodum isn't running, so closing the
+  app never blocks your work; *Strict fence* opts into the opposite.
+- **Rules can be scoped to the folder a call touches, not just the session it
+  came from.** A rule protecting a repo used to miss an agent whose session
+  lived in a *different* repo and reached into it — an agent that had never
+  loaded the target's `CLAUDE.md` either. A path-scoped rule now holds for every
+  agent that touches that folder, from any session and inside subagents. You
+  still write them from the inbox's "Always…" links.
+- **Changes outside a session's own folder are flagged and held for approval** —
+  even under Autopilot — with a note naming the paths. An agent reaching outside
+  its folder is provably working without that folder's `CLAUDE.md` in context.
+  Reads are never gated, an explicit allow rule still wins, and it's switchable
+  in Settings → Guardrails.
+- **The inbox says which subagent made the call.** Rules can target an agent
+  type, the audit log records it, and calls from **Explore** and **Plan** are
+  marked "no CLAUDE.md" — those two skip yours by design, which turns a baffling
+  rule violation into an explained one.
+- **The Dock icon badges what's blocked on you.** Start an agent, switch to
+  another app, and the count tells you it stopped at an approval you can't see —
+  requests parked in the inbox, plus sessions sitting at Claude Code's own
+  permission prompt. Agents merely idle between turns don't count.
+
+### Changed
+- **Anonymous usage telemetry is on by default, and the first-run consent banner
+  is gone.** The banner asked a question most people dismissed before they knew
+  what Nodum was. The switch now lives in **Settings → Privacy** and takes
+  effect immediately, no relaunch. What is sent is unchanged and deliberately
+  narrow: a random install id, app version, OS platform, and coarse event names
+  — never code, prompts, file paths, working directories, or repo contents. If
+  you explicitly declined under the old prompt, you stay declined.
+- **Checkpoints no longer push the transcript off screen.** The list shows the 3
+  most recent with a *Show all* toggle and expands into a bounded scroll area
+  instead of growing the panel.
+
+### Fixed
+- **Completed background shells never left the graph.** Claude Code announces a
+  background shell's exit on line kinds Nodum wasn't reading, so no shell ever
+  looked finished and its node sat there until the session ended. Those are
+  parsed now, and the node retires as intended.
+- **A finished fleet lost its own output.** When a fleet's agents completed,
+  what each repo actually did became unreachable at the moment the run
+  succeeded, and every finished repo reappeared as *"starting…"*. Finished
+  members now survive their sessions, keeping their repo, session, and real
+  transcript for the life of the app.
+- **Codex transcripts opened on boilerplate** — the environment block, IDE
+  context, and AGENTS.md — instead of your actual prompt. Those are filtered,
+  and the duplicate turns a resumed session re-records are collapsed.
+- **Codex sessions showed a provider where the model belongs** — "openai"
+  instead of "gpt-5.2-codex".
+
 ## [0.7.2] - 2026-08-06
 
 Approving a risky call stops making you wait.
